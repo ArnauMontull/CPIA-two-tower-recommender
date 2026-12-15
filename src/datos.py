@@ -1,6 +1,6 @@
 """Carga de data/processed/<muestra>/ para el modelo: features de películas, historiales (CSR), ejemplos y relevantes.
 
-Todo en numpy. `entrenar.py` lo pasa al dispositivo. Los índices son los contiguos `user_idx` / `item_idx` de H3.
+Todo en numpy. `entrenar.py` lo pasa al dispositivo. Los índices son los contiguos `user_idx` / `item_idx`.
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import pandas as pd
 
 from .evaluacion.metricas import csr_desde_pares
 
-VISTAS = ("train", "train_val")     # F8: val se evalúa con train y test con train + val
+VISTAS = ("train", "train_val")     # val se evalúa con train y test con train + val
 FLAGS = ["sin_generos", "sin_director", "sin_reparto", "sin_anio", "sin_duracion", "sin_texto"]
 
 
@@ -63,14 +63,14 @@ class Datos:
     ej_item: np.ndarray
     ej_peso: np.ndarray
     hist: dict                  # (vista, "A"|"B") -> (indptr, indices, pesos)
-    valorados: dict             # vista -> (indptr, indices): máscara C14
+    valorados: dict             # vista -> (indptr, indices): máscara de valorados
     pop_train: np.ndarray       # positivos de train por película (para la novedad)
     usuarios: pd.DataFrame
     _rel: dict = field(default_factory=dict)
 
     def relevantes(self, particion: int) -> tuple[dict, dict]:
         """(relevantes_por_definicion, usuarios_elegibles) de val (1) o test (2) para metricas.evaluar_*.
-        Definiciones: `pos` (C2: positivo) y `r4` (C7: rating >= 4)."""
+        Definiciones: `pos` (positivo) y `r4` (rating >= 4)."""
         if particion not in self._rel:
             s = pd.read_parquet(self.carpeta / "senal.parquet",
                                 columns=["user_idx", "item_idx", "particion", "positivo", "relevante_4"])

@@ -1,10 +1,10 @@
-"""Entrenamiento del Two-Tower (plan_entrenamiento.md, tarea 3).
+"""Entrenamiento del Two-Tower.
 
-Un paso = un lote de ejemplos (un positivo de train cada uno, F3): torre de ítem sobre todo el catálogo -> usuarios
-(historial de train sin el objetivo) -> softmax con los negativos del lote, logQ, máscara C14 y peso C4 x C9.
-Al final de cada época evalúa en val (catálogo completo, máscara C14, historial = train) y aplica early stopping.
+Un paso = un lote de ejemplos (un positivo de train cada uno): torre de ítem sobre todo el catálogo -> usuarios
+(historial de train sin el objetivo) -> softmax con los negativos del lote, logQ, máscara de valorados y peso.
+Al final de cada época evalúa en val (catálogo completo, máscara de valorados, historial = train) y aplica early stopping.
 Colab se corta: `ultimo.pt` se escribe cada `pasos_checkpoint` pasos y al acabar cada época, y al relanzar el mismo
-comando se reanuda solo. El orden de los lotes de la época e sale de (semilla, e): D10.
+comando se reanuda solo. El orden de los lotes de la época e sale de (semilla, e).
 
 Uso: python -m src.entrenar --muestra dev --device cpu --salida modelos/
      python -m src.entrenar --muestra completo --device cuda --salida /content/drive/MyDrive/CPIA/modelos
@@ -53,8 +53,8 @@ def vectores_usuarios_eval(modelo: DosTorres, ctx: Contexto, V, filas: np.ndarra
 @torch.no_grad()
 def evaluar_particion(modelo: DosTorres, ctx: Contexto, particion: int, ks, usuarios_max: int | None = None,
                       semilla: int = 0, tam_lote: int = 1024) -> dict[str, float]:
-    """Métricas en val (1: historial = train) o test (2: historial = train + val, F8). Catálogo completo, sin
-    lo valorado (C14). `usuarios_max`: submuestra fija de los elegibles (la misma en todas las épocas)."""
+    """Métricas en val (1: historial = train) o test (2: historial = train + val). Catálogo completo, sin
+    lo valorado. `usuarios_max`: submuestra fija de los elegibles (la misma en todas las épocas)."""
     d = ctx.datos
     vista = "train" if particion == 1 else "train_val"
     rel, elig = d.relevantes(particion)
@@ -177,7 +177,7 @@ def main(argv=None) -> None:
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--salida", type=Path, default=RAIZ / "modelos")
     ap.add_argument("--semilla", type=int)
-    ap.add_argument("--tau", type=float, help="temperatura (T1: barrido 0.02, 0.05, 0.1)")
+    ap.add_argument("--tau", type=float, help="temperatura de la softmax (p. ej. 0.02, 0.05, 0.1)")
     ap.add_argument("--batch", type=int)
     ap.add_argument("--epocas", type=int)
     ap.add_argument("--pasos-por-epoca", type=int, default=0, help="recorta la época (pruebas rápidas)")

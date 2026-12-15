@@ -1,4 +1,4 @@
-/* Top-k por usuario (scores = u . V^T), en serie y con OpenMP. Experimento B de docs/plan_openmp_14dic.md.
+/* Top-k por usuario (scores = u . V^T), en serie y con OpenMP.
  *
  * Archivo aparte de c/topk.c a proposito: aqui el kernel es didactico y no excluye las peliculas ya vistas,
  * para medir solo el calculo.

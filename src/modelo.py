@@ -1,5 +1,5 @@
-"""Two-Tower (bloques E y F). Item: contenido + embedding de movieId con dropout -> MLP -> d -> L2.
-Usuario: medias ponderadas del historial con los v_i de la torre de ítem (F6) -> MLP de 2 capas -> d -> L2.
+"""Arquitectura Two-Tower. Item: contenido + embedding de movieId con dropout -> MLP -> d -> L2.
+Usuario: medias ponderadas del historial con los v_i de la torre de ítem -> MLP de 2 capas -> d -> L2.
 
 La torre de ítem se evalúa sobre TODO el catálogo una vez por paso (23 335 películas): V [N, d]. El historial de
 cada usuario y los negativos del lote salen de ese mismo V, así que los gradientes llegan a la torre de ítem por
@@ -64,7 +64,7 @@ class TorreItem(nn.Module):
         for k in ("texto", "generos", "directores", "actores", "numerico", "en_train"):
             self.register_buffer(k, torch.as_tensor(feats[k]), persistent=False)
         self.dropout_id = dropout_id
-        self.texto_denso = nn.Linear(feats["texto"].shape[1], dim_texto)     # E8: el MiniLM va congelado
+        self.texto_denso = nn.Linear(feats["texto"].shape[1], dim_texto)     # el MiniLM va congelado
         self.emb_dir = nn.EmbeddingBag(int(feats["directores"].max()) + 1, dim_credito, mode="mean", padding_idx=0)
         self.emb_act = nn.EmbeddingBag(int(feats["actores"].max()) + 1, dim_credito, mode="mean", padding_idx=0)
         self.emb_id = nn.Embedding(n_items, dim_id)
@@ -79,7 +79,7 @@ class TorreItem(nn.Module):
     def forward(self) -> torch.Tensor:
         """V [N, d] con filas de norma 1."""
         ident = self.emb_id.weight * self.en_train[:, None]       # sin rating en train: el ID no se ha entrenado
-        if self.training and self.dropout_id > 0:                 # E6/T3: película entera sin ID, con reescalado
+        if self.training and self.dropout_id > 0:                 # película entera sin ID, con reescalado
             mantener = (torch.rand(len(ident), 1, device=ident.device) >= self.dropout_id).to(ident.dtype)
             ident = ident * mantener / (1.0 - self.dropout_id)
         x = torch.cat([F.relu(self.texto_denso(self.texto.float())), self.generos,
@@ -88,14 +88,14 @@ class TorreItem(nn.Module):
 
 
 class TorreUsuario(nn.Module):
-    """[media A, media B, vacía A, vacía B, log1p(n)] -> MLP de 2 capas -> d -> L2 (F7)."""
+    """[media A, media B, vacía A, vacía B, log1p(n)] -> MLP de 2 capas -> d -> L2."""
 
     def __init__(self, d: int, oculta: int):
         super().__init__()
         self.mlp = nn.Sequential(nn.Linear(2 * d + 3, oculta), nn.ReLU(), nn.Linear(oculta, d))
 
     def forward(self, V, filas, A: Bolsa, B: Bolsa, excluir_item=None, excluir_peso=None) -> torch.Tensor:
-        """`excluir_*` = el positivo objetivo, que sale de la bolsa A (F3), solo en entrenamiento."""
+        """`excluir_*` = el positivo objetivo, que sale de la bolsa A, solo en entrenamiento."""
         mA, vA, nA = media_bolsa(V, A, filas, excluir_item, excluir_peso)
         mB, vB, nB = media_bolsa(V, B, filas)
         x = torch.cat([mA, mB, vA[:, None].float(), vB[:, None].float(), torch.log1p((nA + nB).float())[:, None]], dim=1)

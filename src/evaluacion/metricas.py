@@ -1,7 +1,7 @@
-"""Métricas de evaluación del recomendador (D6, C7, C8, C14). numpy puro y vectorizado.
+"""Métricas de evaluación del recomendador. numpy puro y vectorizado.
 
 Los relevantes y la máscara de train van en CSR `(indptr, indices)` indexado por `user_idx` global
-(formato de la Etapa 2). Las matrices de scores se evalúan por lotes: nunca se materializa U x N.
+(generados en el preprocesamiento de señal). Las matrices de scores se evalúan por lotes: nunca se materializa U x N.
 """
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ def _extraer(indptr, indices, filas) -> tuple[np.ndarray, np.ndarray]:
 
 
 def top_k(scores, k: int, excluir_indptr, excluir_indices, filas=None) -> np.ndarray:
-    """Índices top-k por fila (orden descendente de score) tras poner -inf en lo excluido (C14).
+    """Índices top-k por fila (orden descendente de score) tras poner -inf en lo excluido.
 
     `filas[j]` es el user_idx global de la fila j de `scores` (por defecto 0..B-1).
     Empates: dentro del trozo gana el menor índice, y en el corte del k-ésimo es arbitrario.
@@ -160,7 +160,7 @@ def evaluar(topk, relevantes_por_definicion: dict, usuarios_elegibles: dict, ks,
     """Dict plano {"recall@20/train", "ndcg@20/r4", "techo_recall@20/train", "cobertura@20", "novedad@20"}.
 
     `topk` [B, >=max(ks)] con `filas` = user_idx de cada fila. Recall y NDCG se promedian solo sobre
-    los usuarios elegibles de cada definición (C8). Cobertura y novedad, sobre todas las filas.
+    los usuarios elegibles de cada definición. Cobertura y novedad, sobre todas las filas.
     """
     topk = np.asarray(topk)
     acum = _Acumulador(relevantes_por_definicion, usuarios_elegibles, ks, pop_train, N)

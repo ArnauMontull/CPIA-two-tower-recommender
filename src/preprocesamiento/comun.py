@@ -13,7 +13,7 @@ CRUDOS_TMDB = DATA / "the_movies_dataset_kaggle"
 PROCESADOS = DATA / "processed"
 INFORMES = RAIZ / "reports"
 
-# Barra de progreso del LIFE OS de Arnau. Si no existe (p. ej. en el PC de Uriel), no hace nada.
+# Gancho opcional de barra de progreso local; si no existe en el entorno, no hace nada.
 _PROGRESO = RAIZ.parents[3] / "scripts" / "progreso.py" if len(RAIZ.parents) > 3 else None   # en Colab el repo está en /content
 _marcar = None
 if _PROGRESO is not None and _PROGRESO.exists():

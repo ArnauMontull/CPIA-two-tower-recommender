@@ -91,7 +91,7 @@ def _generar_grafica(resultados_c: list[dict], res_np_lex: dict, res_np_arg: dic
 
     ax1.plot(x, p50, marker="o", linewidth=2.2, color="#1f4e79", label="C + OpenMP p50")
     ax1.plot(x, p95, marker="s", linewidth=1.8, linestyle="--", color="#4f81bd", label="C + OpenMP p95")
-    ax1.axhline(5.0, color="#c0392b", linestyle=":", linewidth=1.5, label="Objetivo E1 (5.0 ms)")
+    ax1.axhline(5.0, color="#c0392b", linestyle=":", linewidth=1.5, label="Objetivo latencia (5.0 ms)")
     ax1.axhline(res_np_arg["p50_ms"], color="#7f8c8d", linestyle="-.", linewidth=1.2,
                 label=f"NumPy argpartition p50 ({res_np_arg['p50_ms']:.2f} ms)")
     ax1.set_xticks(x)

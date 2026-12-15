@@ -1,8 +1,8 @@
-"""Etapa 1 (bloque D): split por usuario y por tiempo, con los índices item_idx / user_idx.
+"""Split cronológico por usuario, con índices contiguos item_idx / user_idx.
 
-Pasos: quitar los ratings anteriores al estreno (C11), numerar películas y usuarios (H3), mandar de cada usuario el último 10 %
-(por timestamp, desempate por movieId) a test y el 10 % anterior a validación (D1, D2, D4, D7), marcar las primeras 24 h
-de cada usuario (C9) y quitar de val/test las películas sin ningún rating en train (D8). Todo vectorizado (sort + cumcount).
+Pasos: quitar los ratings anteriores al estreno, numerar películas y usuarios, mandar de cada usuario el último 10 %
+(por timestamp, desempate por movieId) a test y el 10 % anterior a validación, marcar las primeras 24 h
+de cada usuario y quitar de val/test las películas sin ningún rating en train. Todo vectorizado (sort + cumcount).
 
 Uso: python -m src.preprocesamiento.split --muestra {dev,completo} [--forzar]
 Salida en data/processed/<muestra>/: split.parquet, mapeo_peliculas.parquet, mapeo_usuarios.parquet, meta_split.json
@@ -51,7 +51,7 @@ def particionar(r: pd.DataFrame, frac_val: float, frac_test: float, min_por_part
 
 
 def marcar_primer_dia(r: pd.DataFrame, segundos: int) -> pd.DataFrame:
-    """Añade `primer_dia` = timestamp < primer timestamp del usuario + segundos (C9)."""
+    """Añade `primer_dia` = timestamp < primer timestamp del usuario + segundos."""
     primero = r.groupby("user_idx").timestamp.transform("min")
     r = r.copy()
     r["primer_dia"] = (r.timestamp < primero + segundos).to_numpy()
@@ -59,7 +59,7 @@ def marcar_primer_dia(r: pd.DataFrame, segundos: int) -> pd.DataFrame:
 
 
 def quitar_frias(r: pd.DataFrame) -> pd.DataFrame:
-    """Quita de val/test las filas de películas sin ningún rating en train (D8)."""
+    """Quita de val/test las filas de películas sin ningún rating en train."""
     en_train = np.unique(r.item_idx.to_numpy()[r.particion.to_numpy() == TRAIN])
     fria = (r.particion.to_numpy() != TRAIN) & ~np.isin(r.item_idx.to_numpy(), en_train)
     return r[~fria].reset_index(drop=True)
@@ -91,8 +91,8 @@ def main() -> None:
     movies = pd.read_parquet(PROCESADOS / "movies.parquet", columns=["movieId"])
     n_entrada = len(r)
 
-    marcar(TAREA, 1, 5, "índices y C11")
-    r, mapeo_p, mapeo_u = asignar_indices(movies, r)  # antes de C11: el mapeo cubre a todos los usuarios de la muestra
+    marcar(TAREA, 1, 5, "índices y filtro de estreno")
+    r, mapeo_p, mapeo_u = asignar_indices(movies, r)  # antes de filtrar estrenos: el mapeo cubre a todos los usuarios de la muestra
     if s["quitar_antes_estreno"]:
         r = r[~r.antes_estreno].reset_index(drop=True)
     n_c11 = n_entrada - len(r)
@@ -103,7 +103,7 @@ def main() -> None:
     r = marcar_primer_dia(r, cfg["senal"]["segundos_primer_dia"])
     antes = np.bincount(r.particion.to_numpy(), minlength=3)
 
-    marcar(TAREA, 3, 5, "D8: quitar películas frías")
+    marcar(TAREA, 3, 5, "quitar películas frías")
     if s["quitar_frias_eval"]:
         r = quitar_frias(r)
     despues = np.bincount(r.particion.to_numpy(), minlength=3)

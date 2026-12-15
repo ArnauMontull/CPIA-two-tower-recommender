@@ -1,4 +1,4 @@
-"""Pérdida softmax + logQ + máscara C14 + peso, comprobada a mano con un lote de 3."""
+"""Pérdida softmax + logQ + máscara de valorados + peso, comprobada a mano con un lote de 3."""
 import math
 
 import numpy as np

@@ -8,30 +8,55 @@ El sistema combina una red neuronal **Two-Tower** en PyTorch (entrenada sobre Mo
 
 ---
 
-## Inicio rápido (3 pasos)
-
-### 1. Crear entorno e instalar dependencias Python
+## Inicio rápido (paso a paso)
 
 Requiere **Python 3.10+** y **GCC con soporte OpenMP** (en Linux/Boada `gcc` viene preinstalado; en Windows sirve MinGW-w64 / MSYS2 / Simply Fortran).
 
-```bash
-python -m venv .venv
-# Linux / macOS:
-source .venv/bin/activate
-# Windows (PowerShell):
-.venv\Scripts\Activate.ps1
+### 1. Entrar en la carpeta del proyecto
 
+Si clonas desde GitHub:
+
+```bash
+git clone https://github.com/ArnauMontull/CPIA-two-tower-recommender.git
+cd CPIA-two-tower-recommender
+```
+
+Si partes del archivo `.zip` de Atenea, descomprímelo y entra en la carpeta `E3_CPIA_MontullMartinez` antes de ejecutar los comandos siguientes.
+
+### 2. Crear entorno virtual e instalar dependencias Python
+
+**En Windows (PowerShell):**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### 2. Compilar el motor de inferencia en C + OpenMP
+*(Si PowerShell bloquea la ejecución de scripts locales, ejecuta primero `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.)*
+
+**En Linux / macOS / Boada:**
 
 ```bash
-# Linux / macOS / Boada:
-make -C c
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-# Windows (CMD / PowerShell con gcc en PATH):
-cd c && build.bat && cd ..
+### 3. Compilar el motor de inferencia en C + OpenMP
+
+**En Windows (PowerShell, con `gcc` en `PATH`):**
+
+```powershell
+cd c
+.\build.bat
+cd ..
+```
+
+**En Linux / macOS / Boada:**
+
+```bash
+make -C c
 ```
 
 Esto genera en `c/build/`:
@@ -41,7 +66,7 @@ Esto genera en `c/build/`:
 
 > Si no se compila C, el CLI de Python sigue funcionando automáticamente con un respaldo equivalente en NumPy.
 
-### 3. Probar tests, inferencia real y benchmark
+### 4. Probar tests, inferencia real y benchmark
 
 El repositorio ya incluye los artefactos mínimos del modelo entrenado en `modelo_exportado/` (~12 MB: matriz precalculada $V \in \mathbb{R}^{23\,335 \times 128}$, pesos del MLP de usuario y catálogo de títulos) y dos perfiles de ejemplo (`ejemplos/perfil_arnau.csv` y `ejemplos/perfil_uriel.csv`), por lo que se puede probar al instante sin descargar MovieLens 32M:
 
@@ -50,7 +75,10 @@ El repositorio ya incluye los artefactos mínimos del modelo entrenado en `model
 pytest -q
 
 # 2) Validación directa del binario C contra la referencia NumPy exportada
-./c/build/topk --validar modelo_exportado      # Windows: c\build\topk.exe --validar modelo_exportado
+# Linux / macOS:
+./c/build/topk --validar modelo_exportado
+# Windows (PowerShell):
+.\c\build\topk.exe --validar modelo_exportado
 
 # 3) Recomendación real por terminal (Top-200 en C/OpenMP + reordenación MMR -> Top-20)
 python -m src.recomendar --perfil ejemplos/perfil_arnau.csv

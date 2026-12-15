@@ -1,7 +1,7 @@
-"""Etapa 3 (E1-E9): features de la torre de películas.
+"""Features de la torre de películas.
 
-Entrada: movies.parquet, credits/keywords/movies_metadata de Kaggle, data/external/tmdb_api.jsonl (relleno, E9)
-y split.parquet (solo para saber qué películas están en train: todo lo que se aprende sale de train, D3).
+Entrada: movies.parquet, credits/keywords/movies_metadata de Kaggle, data/external/tmdb_api.jsonl (relleno)
+y split.parquet (solo para saber qué películas están en train: todo lo que se aprende sale de train).
 Salida (data/processed/<muestra>/): peliculas_features.parquet, vocab_creditos.json, vocab_generos.json,
 meta_features.json. Los embeddings no dependen del split: data/processed/emb_texto.npy (float16 [N, 384]),
 en el orden de item_idx, compartidos por dev y completo.
@@ -74,7 +74,7 @@ def leer_kaggle(ids: set[int]) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series]:
 
 # Funciones puras
 def generos_comunes(generos_ml, generos_tmdb) -> list[int]:
-    """Unión de los géneros de MovieLens y de TMDB, traducida y filtrada al vocabulario de 16 (E5).
+    """Unión de los géneros de MovieLens y de TMDB, traducida y filtrada al vocabulario de 16.
 
     Devuelve los índices (posiciones en GENEROS), ordenados. Family -> Children y Science Fiction -> Sci-Fi.
     IMAX, Foreign, Musical, Film-Noir, etc. quedan fuera.
@@ -94,7 +94,7 @@ def _dedup(xs: list[str]) -> list[str]:
 
 
 def cargar_creditos(movies: pd.DataFrame, credits: pd.DataFrame, api: pd.DataFrame, n_actores: int = 5) -> pd.DataFrame:
-    """Directores y actores por película, Kaggle primero y la API solo donde Kaggle no tiene nada (E9).
+    """Directores y actores por película, Kaggle primero y la API solo donde Kaggle no tiene nada.
 
     movies: con `tmdbId`. credits: columnas cast/crew (strings de Python) indexado por tmdbId.
     api: indexado por tmdbId con `director` y `reparto` (listas).
@@ -182,9 +182,9 @@ def cargar_keywords(movies: pd.DataFrame, keywords: pd.DataFrame, api: pd.DataFr
 
 
 def numericas(valores, en_train) -> tuple[np.ndarray, np.ndarray, float, float]:
-    """Estandariza con la media y la desviación (poblacional) de las películas de train que tienen dato (E4).
+    """Estandariza con la media y la desviación (poblacional) de las películas de train que tienen dato.
 
-    Devuelve (z float32, falta bool, media, desv). Si falta: z = 0 y falta = True (E9).
+    Devuelve (z float32, falta bool, media, desv). Si falta: z = 0 y falta = True.
     """
     v = pd.to_numeric(pd.Series(valores), errors="coerce").to_numpy(dtype="float64")
     falta = np.isnan(v)
@@ -198,7 +198,7 @@ def numericas(valores, en_train) -> tuple[np.ndarray, np.ndarray, float, float]:
 
 
 def textos(sinopsis, keywords, keywords_en_texto: bool = True) -> list[str]:
-    """sinopsis + " Keywords: " + ", ".join(keywords), o solo la sinopsis si no hay keywords (E3)."""
+    """sinopsis + " Keywords: " + ", ".join(keywords), o solo la sinopsis si no hay keywords."""
     out = []
     for s, k in zip(sinopsis, keywords):
         s = s.strip() if isinstance(s, str) else ""
@@ -209,7 +209,7 @@ def textos(sinopsis, keywords, keywords_en_texto: bool = True) -> list[str]:
 
 def embeddings(textos_: list[str], encoder: Callable[[list[str]], np.ndarray], lote: int = 256, dim: int = 384,
                dtype="float16", progreso: Callable[[int, int], None] | None = None) -> np.ndarray:
-    """[N, dim]: encoder(lista de str) -> array [n, dim]. Los textos vacíos no se codifican: vector cero (E1)."""
+    """[N, dim]: encoder(lista de str) -> array [n, dim]. Los textos vacíos no se codifican: vector cero."""
     out = np.zeros((len(textos_), dim), dtype=dtype)
     pos = [i for i, t in enumerate(textos_) if t.strip()]
     for a in range(0, len(pos), lote):

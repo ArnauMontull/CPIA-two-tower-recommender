@@ -1,4 +1,4 @@
-"""Pérdida contrastiva: softmax con los negativos del lote, corrección logQ (C13), máscara de valorados (C14) y peso (C4 x C9)."""
+"""Pérdida contrastiva: softmax con los negativos del lote, corrección logQ, máscara de valorados y peso por ejemplo."""
 from __future__ import annotations
 
 import torch
@@ -6,7 +6,7 @@ import torch.nn.functional as F
 
 
 class Valorados:
-    """Máscara C14: ¿ha valorado el usuario u la película i en train? Búsqueda binaria sobre claves u * N + i
+    """Máscara de valorados: ¿ha valorado el usuario u la película i en train? Búsqueda binaria sobre claves u * N + i
     (el CSR de `valorados_*` ya está ordenado por usuario y por película, así que las claves salen ordenadas)."""
 
     def __init__(self, indptr, indices, n_items: int, device="cpu"):

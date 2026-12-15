@@ -1,14 +1,14 @@
-"""Etapa 2 (bloque C): señal objetivo, qué significa «le gusta».
+"""Señal objetivo: qué significa «le gusta» un ítem al usuario.
 
 Entrada: data/processed/<muestra>/split.parquet (+ mapeo_peliculas.parquet) y config.yaml.
 Todo lo que se aprende de los datos (media_u, P(i), máscara de valorados) sale SOLO de train
-(particion == 0): D3. Con la media_u de train se etiquetan las tres particiones.
-  positivo    = rating >= min(tope_umbral, media_u)            (C2)
-  nota_baja   = rating <= media_u - margen_nota_baja, y no positivo (C3)
-  peso        = (1 + max(0, rating - media_u)) * peso_primer_dia si primer_dia, solo positivos de train (C4, C9)
-  relevante_4 = rating >= umbral_fijo_eval                     (C7)
-  logq        = log((pos_i + s) / (total_pos + s*N)) con positivos de train (C13)
-  máscara     = items valorados en train por usuario, en CSR (C14)
+(particion == 0). Con la media_u de train se etiquetan las tres particiones.
+  positivo    = rating >= min(tope_umbral, media_u)
+  nota_baja   = rating <= media_u - margen_nota_baja, y no positivo
+  peso        = (1 + max(0, rating - media_u)) * peso_primer_dia si primer_dia, solo positivos de train
+  relevante_4 = rating >= umbral_fijo_eval
+  logq        = log((pos_i + s) / (total_pos + s*N)) con positivos de train
+  máscara     = items valorados en train por usuario, en CSR
 Salida en data/processed/<muestra>/: senal.parquet, usuarios.parquet, logq.npy,
 valorados_train_indptr.npy, valorados_train_indices.npy, meta_senal.json.
 
@@ -31,7 +31,7 @@ SALIDAS = ["senal.parquet", "usuarios.parquet", "logq.npy", "valorados_train_ind
 
 
 def medias_train(user_idx: np.ndarray, rating: np.ndarray, particion: np.ndarray, n_usuarios: int) -> np.ndarray:
-    """media_u cruda (C6) float64 [U] con SOLO las filas de train (NaN si el usuario no tiene train)."""
+    """media_u cruda float64 [U] con SOLO las filas de train (NaN si el usuario no tiene train)."""
     t = particion == 0
     suma = np.bincount(user_idx[t], weights=rating[t].astype("float64"), minlength=n_usuarios)
     n = np.bincount(user_idx[t], minlength=n_usuarios)
@@ -45,7 +45,7 @@ def etiquetar(df: pd.DataFrame, media: np.ndarray, cfg: dict) -> pd.DataFrame:
     r = df.rating.to_numpy().astype("float64")
     out = df.copy()
     out["positivo"] = r >= np.minimum(cfg["tope_umbral"], m)
-    # Si un usuario con media_u = 5,0 pone un 4,0 en val/test, cumple las dos: gana positivo (C2, «un 4 es un 4»).
+    # Si un usuario con media_u = 5,0 pone un 4,0 en val/test, cumple las dos: gana positivo («un 4 es un 4»).
     out["nota_baja"] = (r <= m - cfg["margen_nota_baja"]) & ~out["positivo"].to_numpy()
     out["relevante_4"] = r >= cfg["umbral_fijo_eval"]
     return out
@@ -62,7 +62,7 @@ def pesos(df: pd.DataFrame, media: np.ndarray, cfg: dict) -> np.ndarray:
 
 
 def logq(item_idx: np.ndarray, positivo: np.ndarray, particion: np.ndarray, n_items: int, s: float) -> np.ndarray:
-    """log P(i) float32 [N] con los positivos de train y suavizado s (C13), donde exp(logq) suma 1."""
+    """log P(i) float32 [N] con los positivos de train y suavizado s, donde exp(logq) suma 1."""
     t = positivo & (particion == 0)
     pos = np.bincount(item_idx[t], minlength=n_items).astype("float64")
     return np.log((pos + s) / (pos.sum() + s * n_items)).astype("float32")
@@ -70,7 +70,7 @@ def logq(item_idx: np.ndarray, positivo: np.ndarray, particion: np.ndarray, n_it
 
 def mascara_valorados(user_idx: np.ndarray, item_idx: np.ndarray, particion: np.ndarray,
                       n_usuarios: int, n_items: int) -> tuple[np.ndarray, np.ndarray]:
-    """C14: items valorados en train por usuario en CSR: indptr int64 [U+1], indices int32 (ordenados por item)."""
+    """Items valorados en train por usuario en CSR: indptr int64 [U+1], indices int32 (ordenados por item)."""
     t = particion == 0
     u, i = user_idx[t].astype("int64"), item_idx[t].astype("int64")
     orden = np.argsort(u * n_items + i, kind="stable")
@@ -79,7 +79,7 @@ def mascara_valorados(user_idx: np.ndarray, item_idx: np.ndarray, particion: np.
 
 
 def usuarios_elegibles(df: pd.DataFrame, media: np.ndarray, n_usuarios: int) -> pd.DataFrame:
-    """Una fila por user_idx (C8). df ya tiene positivo y relevante_4.
+    """Una fila por user_idx. df ya tiene positivo y relevante_4.
     elegible_val/test: >= 1 positivo en esa partición y >= 1 positivo en train.
     elegible_val_4/test_4: lo mismo con relevante_4 en lugar de positivo en val/test."""
     u, p = df.user_idx.to_numpy(), df.particion.to_numpy()

@@ -43,9 +43,12 @@ if errorlevel 1 exit /b 1
 gcc -O2 -fopenmp -Wall -Wextra -std=c99 -static topk_cli.c topk.c topk_modelo.c -o build\topk.exe -lm
 if errorlevel 1 exit /b 1
 
+gcc -O3 -fopenmp -Wall -Wextra -std=c99 topk_omp.c -o build\topk_omp.exe -lm
+if errorlevel 1 exit /b 1
+
 for %%f in (libgomp-1.dll libgcc_s_seh-1.dll libwinpthread-1.dll) do (
     if exist "%GCC_DIR%%%f" copy /y "%GCC_DIR%%%f" "build\" >nul
 )
 
-echo Compilacion completada: c\build\topk.dll y c\build\topk.exe
+echo Compilacion completada: c\build\topk.dll, c\build\topk.exe y c\build\topk_omp.exe
 exit /b 0

@@ -1,6 +1,6 @@
-"""Exporta el modelo entrenado al formato de la guía H10 (binarios little-endian row-major + meta.txt/meta.json) para el
-motor en C de Uriel, con un usuario de ejemplo y las salidas de referencia calculadas en numpy a partir de los propios
-archivos exportados (así Uriel valida contra lo que ve el C, no contra PyTorch).
+"""Exporta el modelo entrenado a formato binario (little-endian row-major + meta.txt/meta.json) para el
+motor en C, con un usuario de ejemplo y las salidas de referencia calculadas en numpy a partir de los propios
+archivos exportados (para validar contra exactamente lo que lee el motor C, no contra PyTorch).
 
 Uso: python -m src.exportar_c --muestra dev --checkpoint modelos/dev_tau0.05_s42/mejor.pt --salida c/datos_modelo [--usuario 17]
 """
@@ -28,7 +28,7 @@ def _fila(csr, u: int):
 
 
 def referencia_numpy(V, W1, b1, W2, b2, A, B, excl) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """u, scores y top-200 con el algoritmo de la guía (§Validación), solo con los arrays exportados."""
+    """Calcula u, scores y top-200 de referencia usando solo los arrays exportados."""
     d = V.shape[1]
 
     def media(idx, w):
