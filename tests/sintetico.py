@@ -15,7 +15,7 @@ CFG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
 
 
 def crear(raiz: Path, n_usuarios: int = 40, n_items: int = 30, por_usuario: int = 20, semilla: int = 0) -> Path:
-    """Escribe raiz/processed/sint/ y raiz/processed/emb_texto.npy; devuelve la carpeta de la muestra.
+    """Escribe raiz/processed/sint/ y raiz/processed/emb_texto.npy, y devuelve la carpeta de la muestra.
     Cada usuario valora `por_usuario` películas: 70 % train, 15 % val, 15 % test (por orden temporal)."""
     rng = np.random.default_rng(semilla)
     filas = []

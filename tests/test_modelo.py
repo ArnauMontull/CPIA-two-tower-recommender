@@ -35,7 +35,7 @@ def test_media_bolsa_torch_igual_a_numpy(datos):
 
 def test_bolsa_vacia_da_vector_cero_y_bandera():
     V = torch.ones(4, 3)
-    b = Bolsa(np.array([0, 0, 1]), np.array([2]), np.array([0.5], dtype="float32"))     # usuario 0 sin nada; usuario 1 solo el objetivo
+    b = Bolsa(np.array([0, 0, 1]), np.array([2]), np.array([0.5], dtype="float32"))     # usuario 0 sin nada, usuario 1 solo el objetivo
     media, vacia, n = media_bolsa(V, b, torch.tensor([0, 1]), torch.tensor([0, 2]), torch.tensor([0.0, 0.5]))
     assert vacia.tolist() == [True, True]
     assert (media == 0).all()

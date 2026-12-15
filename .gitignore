@@ -1,8 +1,24 @@
-data/
-modelos*/
+# Entornos y cachés de Python
 __pycache__/
-*.pyc
-venv/
+*.py[cod]
 .venv/
-*.pt
-secrets/
+venv/
+.pytest_cache/
+
+# Artefactos de compilación de C (compilar en cada máquina)
+c/build/
+*.dll
+*.so
+*.dylib
+*.exe
+*.o
+
+# Datos masivos y checkpoints de entrenamiento (no van a git)
+data/
+modelos/
+reports/
+
+# Editores / SO
+.vscode/
+.DS_Store
+Thumbs.db
