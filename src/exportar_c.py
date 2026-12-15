@@ -2,7 +2,7 @@
 motor en C, con un usuario de ejemplo y las salidas de referencia calculadas en numpy a partir de los propios
 archivos exportados (para validar contra exactamente lo que lee el motor C, no contra PyTorch).
 
-Uso: python -m src.exportar_c --muestra dev --checkpoint modelos/dev_tau0.05_s42/mejor.pt --salida c/datos_modelo [--usuario 17]
+Uso: python -m src.exportar_c --muestra dev --checkpoint modelos/dev_tau0.05_s42/mejor.pt --salida modelo_exportado [--usuario 17]
 """
 from __future__ import annotations
 
@@ -102,7 +102,7 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--muestra", choices=["dev", "completo"], required=True)
     ap.add_argument("--checkpoint", type=Path, required=True)
-    ap.add_argument("--salida", type=Path, default=RAIZ / "c" / "datos_modelo")
+    ap.add_argument("--salida", type=Path, default=RAIZ / "modelo_exportado")
     ap.add_argument("--usuario", type=int)
     a = ap.parse_args(argv)
     cfg = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))

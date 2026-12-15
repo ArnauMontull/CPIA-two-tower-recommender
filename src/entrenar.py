@@ -3,11 +3,11 @@
 Un paso = un lote de ejemplos (un positivo de train cada uno): torre de ítem sobre todo el catálogo -> usuarios
 (historial de train sin el objetivo) -> softmax con los negativos del lote, logQ, máscara de valorados y peso.
 Al final de cada época evalúa en val (catálogo completo, máscara de valorados, historial = train) y aplica early stopping.
-Colab se corta: `ultimo.pt` se escribe cada `pasos_checkpoint` pasos y al acabar cada época, y al relanzar el mismo
+Si la ejecución se interrumpe, `ultimo.pt` se escribe cada `pasos_checkpoint` pasos y al acabar cada época, y al relanzar el mismo
 comando se reanuda solo. El orden de los lotes de la época e sale de (semilla, e).
 
 Uso: python -m src.entrenar --muestra dev --device cpu --salida modelos/
-     python -m src.entrenar --muestra completo --device cuda --salida /content/drive/MyDrive/CPIA/modelos
+     python -m src.entrenar --muestra completo --device cuda --salida modelos/
 Salida: <salida>/<muestra>_tau<tau>_s<semilla>/{ultimo.pt, mejor.pt, log.json, resumen.json}.
 """
 from __future__ import annotations
@@ -77,7 +77,7 @@ def lr_en(paso: int, total: int, lr: float, warmup: int, frac_final: float) -> f
 
 
 def _escribir(ruta: Path, objeto) -> None:
-    """torch.save atómico: si Colab muere a medias no queda un .pt roto."""
+    """torch.save atómico: si el proceso se interrumpe a medias no queda un .pt roto."""
     tmp = ruta.with_suffix(ruta.suffix + ".tmp")
     torch.save(objeto, tmp)
     os.replace(tmp, ruta)
@@ -101,7 +101,7 @@ def entrenar(datos: Datos, cfg: dict, device: str, salida: Path, semilla: int | 
     estado = {"epoca": 0, "paso": 0, "paso_global": 0, "mejor": -1.0, "malas": 0, "log": [], "segundos": 0.0}
 
     ultimo = salida / "ultimo.pt"
-    if ultimo.exists():                                           # reanudar (Colab se corta)
+    if ultimo.exists():                                           # reanudar si la ejecución se interrumpió
         ck = torch.load(ultimo, map_location=device, weights_only=True)
         modelo.load_state_dict(ck["modelo"])
         opt.load_state_dict(ck["opt"])
@@ -173,7 +173,7 @@ def entrenar(datos: Datos, cfg: dict, device: str, salida: Path, semilla: int | 
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--muestra", required=True, help="carpeta de data/processed: dev, completo, dev_frio...")
+    ap.add_argument("--muestra", required=True, help="carpeta de data/processed: dev o completo")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--salida", type=Path, default=RAIZ / "modelos")
     ap.add_argument("--semilla", type=int)
@@ -187,7 +187,7 @@ def main(argv=None) -> None:
     semilla = cfg["semilla"] if a.semilla is None else a.semilla
     tau = cfg["entrenamiento"]["tau"] if a.tau is None else a.tau
     if a.device.startswith("cuda") and not torch.cuda.is_available():
-        raise SystemExit("--device cuda, pero no hay GPU (en Colab: Entorno de ejecución > T4)")
+        raise SystemExit("--device cuda, pero no se detectó GPU CUDA disponible")
     datos = cargar(PROCESADOS / a.muestra)
     carpeta = a.salida / f"{a.muestra}_tau{tau:g}_s{semilla}"
     r = entrenar(datos, cfg, a.device, carpeta, semilla, tau, a.batch, a.epocas, a.pasos_por_epoca)

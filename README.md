@@ -6,6 +6,24 @@ Implementación completa del proyecto de **Computer Programming and Its Applicat
 
 El sistema combina una red neuronal **Two-Tower** en PyTorch (entrenada sobre MovieLens 32M + metadatos de TMDB, 23 335 películas en un espacio normalizado $\mathbb{R}^{128}$) con un **motor de búsqueda exacta Top-200 en C + OpenMP** (con bloqueo de caché y *min-heap*) conectado a Python mediante `ctypes`.
 
+> **Nota CPIA (conexión Python ↔ C):** Python entrena el modelo en PyTorch y exporta sus matrices a archivos binarios `float32` (`modelo_exportado/`); C las lee directamente con `fread` y paraleliza el producto escalar exacto con OpenMP.
+
+---
+
+## Prueba rápida solo en C + OpenMP (sin instalar Python)
+
+```bash
+# Linux / macOS / Boada:
+make -C c
+./c/build/topk --validar modelo_exportado
+```
+
+```bat
+:: Windows (con gcc en PATH, Simply Fortran o WinLibs):
+c\build.bat
+c\build\topk.exe --validar modelo_exportado
+```
+
 ---
 
 ## Inicio rápido (paso a paso)
@@ -100,7 +118,7 @@ python scripts/bench_topk_c.py --consultas 200 --calentamiento 20
 │   ├── Makefile                 # Compilación multiplataforma (Linux, macOS, Windows)
 │   ├── build.sh / build.bat     # Scripts rápidos de compilación
 │   ├── topk.h / topk_interno.h  # API pública e interna del motor C
-│   ├── topk.c / topk_modelo.c   # Producto escalar exacto + MLP de usuario + MMR en C
+│   ├── topk.c / topk_modelo.c   # Producto escalar exacto + MLP de usuario en C (MMR en Python)
 │   ├── topk_cli.c               # Ejecutable CLI de validación e inferencia
 │   ├── topk_omp.c               # Kernel OpenMP (ingenuo y bloqueado) para escalado
 │   └── extrae.xml               # Configuración de instrumentación Extrae / Paraver
@@ -133,3 +151,16 @@ Para reentrenar el modelo completo se necesita descargar **MovieLens 32M** y met
 python -m src.entrenar --muestra completo --tau 0.05 --semilla 42
 python -m src.exportar_c --muestra completo --checkpoint modelos/completo_tau0.05_s42/mejor.pt --salida modelo_exportado
 ```
+
+---
+
+## Glosario breve
+
+- **Two-Tower:** arquitectura con dos redes separadas (torre de usuario y torre de película) que proyectan ambos al mismo espacio vectorial para comparar por producto escalar.
+- **Embedding:** vector denso de números reales (`float32` en $\mathbb{R}^{128}$) que resume las características o gustos de una película o usuario.
+- **Min-Heap:** árbol binario en array de tamaño $k$ que mantiene en $O(N \log k)$ los $k$ mayores scores sin ordenar todo el catálogo.
+- **MMR (*Maximal Marginal Relevance*):** reordenación en Python sobre los $k$ candidatos devueltos por C para equilibrar relevancia y diversidad entre recomendaciones.
+- **ctypes:** módulo estándar de Python para cargar la biblioteca compilada en C (`.so`/`.dll`/`.dylib`) y pasarle punteros de arrays NumPy sin copiar memoria.
+- **CSR (*Compressed Sparse Row*):** formato compacto (`indptr`, `indices`, `pesos`) para guardar historiales dispersos de miles de usuarios en arrays contiguos.
+- **InfoNCE / logQ:** función de pérdida contrastiva por lotes con corrección de sesgo de popularidad (`logQ`) para no penalizar injustamente películas frecuentes.
+- **pytest:** marco de pruebas automáticas de Python que ejecuta la batería de verificación en `tests/`.

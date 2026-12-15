@@ -1,7 +1,6 @@
 """Rutas y utilidades compartidas por las etapas de preprocesamiento."""
 from __future__ import annotations
 
-import importlib.util
 from pathlib import Path
 
 import pandas as pd
@@ -13,19 +12,10 @@ CRUDOS_TMDB = DATA / "the_movies_dataset_kaggle"
 PROCESADOS = DATA / "processed"
 INFORMES = RAIZ / "reports"
 
-# Gancho opcional de barra de progreso local; si no existe en el entorno, no hace nada.
-_PROGRESO = RAIZ.parents[3] / "scripts" / "progreso.py" if len(RAIZ.parents) > 3 else None   # en Colab el repo está en /content
-_marcar = None
-if _PROGRESO is not None and _PROGRESO.exists():
-    _spec = importlib.util.spec_from_file_location("progreso", _PROGRESO)
-    _mod = importlib.util.module_from_spec(_spec)
-    _spec.loader.exec_module(_mod)
-    _marcar = _mod.marcar
-
 
 def marcar(tarea: str, hecho: int, total: int, texto: str = "") -> None:
-    if _marcar is not None:
-        _marcar(tarea, hecho, total, texto)
+    """Gancho de progreso no-op mantenido por compatibilidad con el pipeline."""
+    return None
 
 
 def leer_ratings() -> pd.DataFrame:

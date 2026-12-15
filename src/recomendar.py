@@ -152,6 +152,13 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--hilos", type=int, default=0, help="Hilos OpenMP (0 = automático).")
     args = ap.parse_args(argv)
 
+    if args.k <= 0:
+        ap.error("--k debe ser un entero positivo (> 0).")
+    if args.candidatos < args.k:
+        ap.error("--candidatos debe ser mayor o igual que --k.")
+    if not (0.0 <= args.lam <= 1.0):
+        ap.error("--lam debe estar entre 0.0 y 1.0.")
+
     _, V, W1, b1, W2, b2, catalogo = _cargar_modelo_exportado(args.modelo)
     movie_ids = np.fromfile(args.modelo / "movie_ids.i32", dtype="<i4")
     movie_id_a_idx = {int(mid): i for i, mid in enumerate(movie_ids)}

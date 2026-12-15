@@ -1,10 +1,10 @@
-"""Tests del motor top-k en C con OpenMP y su integración con Python (diseño Neon).
+"""Tests del motor top-k en C con OpenMP y su integración con Python.
 
 Comprueba:
 - equivalencia numérica y de ranking frente a NumPy en el tamaño real del catálogo (23 335 x 128)
 - determinismo entre 1, 2, 4 y más hilos
 - empates exactos (gana el índice menor), k > disponibles, exclusiones vacías/totales/duplicadas/fuera de rango
-- ruta de ordenación completa (k == N) usada por demo_pareja y evaluar_watchlist
+- ruta de ordenación completa (k == N)
 - lectura del formato exportado por src/exportar_c.py (biblioteca y CLI --validar) y detección de archivos corruptos
 - bolsas vacías y usuario sin historial sin NaN
 - respaldo automático a NumPy con aviso cuando falta la biblioteca compilada
@@ -332,3 +332,19 @@ def test_recomendar_usuario_y_mmr_integracion_c(tmp_path):
     eleg_c = mmr(V, top_c, sc_c, k=10, lam=0.7)
     eleg_np = mmr(V, top_np, sc_np, k=10, lam=0.7)
     assert eleg_c.tolist() == eleg_np.tolist()
+
+
+def test_cli_recomendar_perfil_ejemplo(capsys):
+    from pathlib import Path
+    from src.recomendar import DIR_MODELO_DEFECTO, main
+
+    if not (DIR_MODELO_DEFECTO / "V.f32").is_file():
+        pytest.skip("Falta modelo_exportado/V.f32")
+
+    perfil = Path(__file__).resolve().parents[1] / "ejemplos" / "perfil_arnau.csv"
+    main(["--perfil", str(perfil), "--k", "5"])
+    salida = capsys.readouterr().out
+    assert "Perfil: perfil_arnau.csv" in salida
+    assert "Top-200" in salida
+    lineas_rec = [l for l in salida.splitlines() if l.strip() and l.strip()[0].isdigit()]
+    assert len(lineas_rec) == 5
