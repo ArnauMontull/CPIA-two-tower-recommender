@@ -55,4 +55,4 @@ Usan datos sintéticos calculados a mano. Los tests de invariantes (`test_invari
 
 ## Privacidad
 
-Los exports de Letterboxd son datos personales: viven en `data/external/letterboxd/` (fuera de git). Nunca se suben tokens.
+Exports de letterboxd de Arnau y Uriel  en `data/external/letterboxd/`
