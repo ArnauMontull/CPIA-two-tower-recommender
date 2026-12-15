@@ -32,6 +32,7 @@ PAD, DESCONOCIDO, OTRO = 0, 1, 2
 RESERVADOS = {"<PAD>": PAD, "<DESCONOCIDO>": DESCONOCIDO, "<OTRO>": OTRO}
 
 
+# Lectura (E/S fina, separada de la lógica)
 def _lista(x) -> list:
     """Lista de Python a partir de list/ndarray/None/NaN."""
     if isinstance(x, (list, tuple, np.ndarray)):
@@ -71,10 +72,11 @@ def leer_kaggle(ids: set[int]) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series]:
     return cr, kw, rt[rt.index.isin(ids)]
 
 
+# Funciones puras
 def generos_comunes(generos_ml, generos_tmdb) -> list[int]:
     """Unión de los géneros de MovieLens y de TMDB, traducida y filtrada al vocabulario de 16 (E5).
 
-    Devuelve los índices (posiciones en GENEROS), ordenados. Family -> Children, Science Fiction -> Sci-Fi;
+    Devuelve los índices (posiciones en GENEROS), ordenados. Family -> Children y Science Fiction -> Sci-Fi.
     IMAX, Foreign, Musical, Film-Noir, etc. quedan fuera.
     """
     nombres = set(_lista(generos_ml))
@@ -141,7 +143,7 @@ def vocabulario_creditos(listas: list[list[str]], en_train: np.ndarray, minimo: 
 
 
 def indices_creditos(listas: list[list[str]], vocab: dict[str, int]) -> list[np.ndarray]:
-    """Lista vacía -> [<DESCONOCIDO>]; persona fuera del vocabulario -> <OTRO>."""
+    """Lista vacía -> [<DESCONOCIDO>], persona fuera del vocabulario -> <OTRO>."""
     return [np.array([vocab.get(p, OTRO) for p in l] if l else [DESCONOCIDO], dtype="int32") for l in listas]
 
 
@@ -196,7 +198,7 @@ def numericas(valores, en_train) -> tuple[np.ndarray, np.ndarray, float, float]:
 
 
 def textos(sinopsis, keywords, keywords_en_texto: bool = True) -> list[str]:
-    """sinopsis + " Keywords: " + ", ".join(keywords); sin keywords, solo la sinopsis (E3)."""
+    """sinopsis + " Keywords: " + ", ".join(keywords), o solo la sinopsis si no hay keywords (E3)."""
     out = []
     for s, k in zip(sinopsis, keywords):
         s = s.strip() if isinstance(s, str) else ""
@@ -291,6 +293,7 @@ def construir(movies: pd.DataFrame, credits: pd.DataFrame, keywords: pd.DataFram
     return feats, {"directores": voc_d, "actores": voc_a}, meta, txt
 
 
+# E/S
 def _guardar_parquet(feats: pd.DataFrame, ruta: Path) -> None:
     import pyarrow as pa
     import pyarrow.parquet as pq

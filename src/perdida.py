@@ -33,8 +33,8 @@ def mascara_lote(usuarios, items, valorados: Valorados) -> torch.Tensor:
 
 
 def perdida_softmax_logq(U, Vb, logq_b, tau: float, peso, enmascarar=None) -> torch.Tensor:
-    """U [B,d] y Vb [B,d] (el objetivo de cada fila) con norma 1; logq_b [B] = log P(objetivo); peso [B].
-    logits_ij = u_i · v_j / tau - log P(j); el positivo de la fila i es la columna i. Media ponderada por `peso`."""
+    """U [B,d] y Vb [B,d] (el objetivo de cada fila) con norma 1, logq_b [B] = log P(objetivo) y peso [B].
+    logits_ij = u_i · v_j / tau - log P(j), donde el positivo de la fila i es la columna i. Media ponderada por `peso`."""
     logits = U @ Vb.T / tau - logq_b[None, :]
     if enmascarar is not None:
         logits = logits.masked_fill(enmascarar, float("-inf"))

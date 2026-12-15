@@ -1,8 +1,8 @@
 """Etapa 1 (bloque D): split por usuario y por tiempo, con los índices item_idx / user_idx.
 
-Pasos: quitar los ratings anteriores al estreno (C11); numerar películas y usuarios (H3); de cada usuario, el último 10 %
-(por timestamp, desempate por movieId) a test y el 10 % anterior a validación (D1, D2, D4, D7); marcar las primeras 24 h
-de cada usuario (C9); y quitar de val/test las películas sin ningún rating en train (D8). Todo vectorizado (sort + cumcount).
+Pasos: quitar los ratings anteriores al estreno (C11), numerar películas y usuarios (H3), mandar de cada usuario el último 10 %
+(por timestamp, desempate por movieId) a test y el 10 % anterior a validación (D1, D2, D4, D7), marcar las primeras 24 h
+de cada usuario (C9) y quitar de val/test las películas sin ningún rating en train (D8). Todo vectorizado (sort + cumcount).
 
 Uso: python -m src.preprocesamiento.split --muestra {dev,completo} [--forzar]
 Salida en data/processed/<muestra>/: split.parquet, mapeo_peliculas.parquet, mapeo_usuarios.parquet, meta_split.json
@@ -23,7 +23,7 @@ TRAIN, VAL, TEST = 0, 1, 2
 
 
 def asignar_indices(movies: pd.DataFrame, ratings: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """(ratings con user_idx e item_idx, mapeo_peliculas, mapeo_usuarios); item_idx sobre todo `movies` por movieId."""
+    """(ratings con user_idx e item_idx, mapeo_peliculas, mapeo_usuarios). item_idx cubre todo `movies` por movieId."""
     mapeo_p = pd.DataFrame({"movieId": np.sort(movies.movieId.to_numpy()).astype("int32")})
     mapeo_p["item_idx"] = np.arange(len(mapeo_p), dtype="int32")
     mapeo_u = pd.DataFrame({"userId": np.unique(ratings.userId.to_numpy()).astype("int32")})

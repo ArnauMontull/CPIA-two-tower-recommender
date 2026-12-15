@@ -13,7 +13,6 @@ Salida: <salida>/<muestra>_tau<tau>_s<semilla>/{ultimo.pt, mejor.pt, log.json, r
 from __future__ import annotations
 
 import argparse
-import copy
 import json
 import math
 import os

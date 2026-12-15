@@ -1,6 +1,6 @@
 """Carga de data/processed/<muestra>/ para el modelo: features de películas, historiales (CSR), ejemplos y relevantes.
 
-Todo en numpy; `entrenar.py` lo pasa al dispositivo. Los índices son los contiguos `user_idx` / `item_idx` de H3.
+Todo en numpy. `entrenar.py` lo pasa al dispositivo. Los índices son los contiguos `user_idx` / `item_idx` de H3.
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import pandas as pd
 
 from .evaluacion.metricas import csr_desde_pares
 
-VISTAS = ("train", "train_val")     # F8: val se evalúa con train; test, con train + val
+VISTAS = ("train", "train_val")     # F8: val se evalúa con train y test con train + val
 FLAGS = ["sin_generos", "sin_director", "sin_reparto", "sin_anio", "sin_duracion", "sin_texto"]
 
 
@@ -97,6 +97,6 @@ def cargar(carpeta: str | Path, emb_texto: Path | None = None) -> Datos:
     return Datos(
         carpeta=c, n_usuarios=len(usuarios), n_items=n_items,
         feats=cargar_features(c, emb_texto), logq=np.load(c / "logq.npy"),
-        ej_user=ej.user_idx.to_numpy(), ej_item=ej.item_idx.to_numpy(), ej_peso=ej.peso.to_numpy(),
+        ej_user=ej.user_idx.to_numpy(copy=True), ej_item=ej.item_idx.to_numpy(copy=True), ej_peso=ej.peso.to_numpy(copy=True),
         hist=hist, valorados=valorados,
         pop_train=np.bincount(ej.item_idx.to_numpy(), minlength=n_items), usuarios=usuarios)

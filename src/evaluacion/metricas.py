@@ -41,7 +41,7 @@ def top_k(scores, k: int, excluir_indptr, excluir_indices, filas=None) -> np.nda
     """Índices top-k por fila (orden descendente de score) tras poner -inf en lo excluido (C14).
 
     `filas[j]` es el user_idx global de la fila j de `scores` (por defecto 0..B-1).
-    Empates: dentro del trozo gana el menor índice; en el corte del k-ésimo es arbitrario.
+    Empates: dentro del trozo gana el menor índice, y en el corte del k-ésimo es arbitrario.
     """
     s = np.array(scores, dtype=np.float64 if np.asarray(scores).dtype == np.float64 else np.float32)
     filas = _filas_por_defecto(len(s), filas)
@@ -115,7 +115,7 @@ def novedad(topk, pop_train) -> float:
 
 
 class _Acumulador:
-    """Suma métricas lote a lote; `resultado()` devuelve el dict plano."""
+    """Suma métricas lote a lote. `resultado()` devuelve el dict plano."""
 
     def __init__(self, relevantes, elegibles, ks, pop_train, N):
         self.rel, self.ks, self.N = relevantes, sorted(ks), N

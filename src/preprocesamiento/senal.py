@@ -5,7 +5,7 @@ Todo lo que se aprende de los datos (media_u, P(i), máscara de valorados) sale 
 (particion == 0): D3. Con la media_u de train se etiquetan las tres particiones.
   positivo    = rating >= min(tope_umbral, media_u)            (C2)
   nota_baja   = rating <= media_u - margen_nota_baja, y no positivo (C3)
-  peso        = (1 + max(0, rating - media_u)) * peso_primer_dia si primer_dia; solo positivos de train (C4, C9)
+  peso        = (1 + max(0, rating - media_u)) * peso_primer_dia si primer_dia, solo positivos de train (C4, C9)
   relevante_4 = rating >= umbral_fijo_eval                     (C7)
   logq        = log((pos_i + s) / (total_pos + s*N)) con positivos de train (C13)
   máscara     = items valorados en train por usuario, en CSR (C14)
@@ -31,7 +31,7 @@ SALIDAS = ["senal.parquet", "usuarios.parquet", "logq.npy", "valorados_train_ind
 
 
 def medias_train(user_idx: np.ndarray, rating: np.ndarray, particion: np.ndarray, n_usuarios: int) -> np.ndarray:
-    """media_u cruda (C6) float64 [U] con SOLO las filas de train; NaN si el usuario no tiene train."""
+    """media_u cruda (C6) float64 [U] con SOLO las filas de train (NaN si el usuario no tiene train)."""
     t = particion == 0
     suma = np.bincount(user_idx[t], weights=rating[t].astype("float64"), minlength=n_usuarios)
     n = np.bincount(user_idx[t], minlength=n_usuarios)
@@ -52,7 +52,7 @@ def etiquetar(df: pd.DataFrame, media: np.ndarray, cfg: dict) -> pd.DataFrame:
 
 
 def pesos(df: pd.DataFrame, media: np.ndarray, cfg: dict) -> np.ndarray:
-    """peso float32: (1 + max(0, r - media_u)) * (peso_primer_dia si primer_dia) en positivos de train; 0 en el resto."""
+    """peso float32: (1 + max(0, r - media_u)) * (peso_primer_dia si primer_dia) en positivos de train, y 0 en el resto."""
     m = media[df.user_idx.to_numpy()]
     r = df.rating.to_numpy().astype("float64")
     w = 1.0 + np.maximum(0.0, r - m)
@@ -62,7 +62,7 @@ def pesos(df: pd.DataFrame, media: np.ndarray, cfg: dict) -> np.ndarray:
 
 
 def logq(item_idx: np.ndarray, positivo: np.ndarray, particion: np.ndarray, n_items: int, s: float) -> np.ndarray:
-    """log P(i) float32 [N] con los positivos de train y suavizado s (C13); exp(logq) suma 1."""
+    """log P(i) float32 [N] con los positivos de train y suavizado s (C13), donde exp(logq) suma 1."""
     t = positivo & (particion == 0)
     pos = np.bincount(item_idx[t], minlength=n_items).astype("float64")
     return np.log((pos + s) / (pos.sum() + s * n_items)).astype("float32")

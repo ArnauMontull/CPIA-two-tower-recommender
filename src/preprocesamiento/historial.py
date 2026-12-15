@@ -1,14 +1,14 @@
 """Etapa de historiales (bloque F: F2-F5, F8): los ratings del usuario como bolsas ponderadas en CSR.
 
 Entrada: data/processed/<muestra>/senal.parquet, usuarios.parquet, mapeo_peliculas.parquet y config.yaml.
-Bolsa A = positivos + neutras (F4 media 1); bolsa B = notas bajas (F4 media 2). Pesos (F4/F5), c9 = peso_primer_dia si primer_dia:
-  positivo -> (1 + max(0, r - media_u)) * c9      (media_u de train; = `peso` de senal en train)
+Bolsa A = positivos + neutras (F4 media 1), bolsa B = notas bajas (F4 media 2). Pesos (F4/F5), c9 = peso_primer_dia si primer_dia:
+  positivo -> (1 + max(0, r - media_u)) * c9      (media_u de train, = `peso` de senal en train)
   neutra   -> peso_neutra * c9
   nota_baja-> 1 * c9
-Vistas (F8): `train` (particion 0; entrena y evalua val) y `train_val` (particiones 0 y 1; evalua test). Test nunca entra.
+Vistas (F8): `train` (particion 0, entrena y evalua val) y `train_val` (particiones 0 y 1, evalua test). Test nunca entra.
 Salida en data/processed/<muestra>/: hist_<vista>_<A|B>_{indptr,indices,pesos}.npy (CSR por user_idx, items ordenados),
 valorados_train_val_{indptr,indices}.npy (mascara C14 de test), ejemplos_train.parquet (un positivo de train por fila: F3),
-meta_historial.json. El historial de un ejemplo = bolsa A de train sin el objetivo + bolsa B; no se materializa:
+meta_historial.json. El historial de un ejemplo = bolsa A de train sin el objetivo + bolsa B. No se materializa:
 media_bolsa(..., excluir_item, excluir_peso) resta el objetivo de la suma: (S_u - w_t v_t) / (W_u - w_t).
 
 Uso: python -m src.preprocesamiento.historial --muestra {dev,completo} [--forzar]
@@ -36,7 +36,7 @@ SALIDAS = (["ejemplos_train.parquet", "meta_historial.json", "valorados_train_va
 
 def pesos_historial(df: pd.DataFrame, media: np.ndarray, cfg_senal: dict, cfg_hist: dict) -> tuple[np.ndarray, np.ndarray]:
     """(peso float32, es_B bool) por rating. df: user_idx, rating, primer_dia, positivo, nota_baja.
-    es_B = nota baja (bolsa B); el resto es bolsa A (positivo o neutra)."""
+    es_B = nota baja (bolsa B), y el resto es bolsa A (positivo o neutra)."""
     m = media[df.user_idx.to_numpy()]
     r = df.rating.to_numpy().astype("float64")
     pos, baja = df.positivo.to_numpy(), df.nota_baja.to_numpy()
@@ -77,9 +77,9 @@ def ejemplos_train(df: pd.DataFrame) -> pd.DataFrame:
 
 def media_bolsa(V: np.ndarray, indptr: np.ndarray, indices: np.ndarray, pesos: np.ndarray, filas: np.ndarray,
                 excluir_item: np.ndarray | None = None, excluir_peso: np.ndarray | None = None):
-    """Referencia numpy (la copiara el modelo en torch). V [N,d]; filas = user_idx [B].
+    """Referencia numpy (la copiara el modelo en torch). V [N,d] y filas = user_idx [B].
     media = (sum w_j v_j - w_t v_t) / (sum w_j - w_t) con el objetivo t = (excluir_item, excluir_peso) opcional.
-    Devuelve (medias [B,d] float32, vacia [B] bool); suma de pesos 0 -> vector 0 y vacia=True."""
+    Devuelve (medias [B,d] float32, vacia [B] bool). Con suma de pesos 0, vector 0 y vacia=True."""
     filas = np.asarray(filas, dtype="int64")
     ini, fin = indptr[filas], indptr[filas + 1]
     largos = fin - ini

@@ -33,6 +33,12 @@ def media_bolsa(V, bolsa: Bolsa, filas, excluir_item=None, excluir_peso=None):
     ini = bolsa.indptr[filas]
     largos = bolsa.indptr[filas + 1] - ini
     total = int(largos.sum())
+    if total == 0 and excluir_item is None:
+        return (
+            torch.zeros((B, V.shape[1]), device=V.device, dtype=V.dtype),
+            torch.ones(B, dtype=torch.bool, device=V.device),
+            torch.zeros(B, dtype=torch.int64, device=V.device),
+        )
     seg = torch.repeat_interleave(torch.arange(B, device=V.device), largos)
     pos = torch.repeat_interleave(ini, largos) + torch.arange(total, device=V.device) \
         - torch.repeat_interleave(torch.cumsum(largos, 0) - largos, largos)
@@ -89,7 +95,7 @@ class TorreUsuario(nn.Module):
         self.mlp = nn.Sequential(nn.Linear(2 * d + 3, oculta), nn.ReLU(), nn.Linear(oculta, d))
 
     def forward(self, V, filas, A: Bolsa, B: Bolsa, excluir_item=None, excluir_peso=None) -> torch.Tensor:
-        """`excluir_*` = el positivo objetivo, que sale de la bolsa A (F3); solo en entrenamiento."""
+        """`excluir_*` = el positivo objetivo, que sale de la bolsa A (F3), solo en entrenamiento."""
         mA, vA, nA = media_bolsa(V, A, filas, excluir_item, excluir_peso)
         mB, vB, nB = media_bolsa(V, B, filas)
         x = torch.cat([mA, mB, vA[:, None].float(), vB[:, None].float(), torch.log1p((nA + nB).float())[:, None]], dim=1)

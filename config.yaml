@@ -1,4 +1,4 @@
-# Parámetros del preprocesamiento (bloques C, D y E). Cada decisión de preprocesamiento
+# Parámetros del preprocesamiento (bloques C, D y E). Cada decisión de docs/decisiones_preprocesamiento.md
 # es un parámetro de aquí, no una constante escondida en el código (H7).
 
 muestras:

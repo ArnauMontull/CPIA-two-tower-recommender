@@ -1,6 +1,6 @@
 """Exporta el modelo entrenado al formato de la guía H10 (binarios little-endian row-major + meta.txt/meta.json) para el
-motor en C, con un usuario de ejemplo y las salidas de referencia calculadas en numpy a partir de los propios
-archivos exportados (así el C se valida contra lo que ve el C, no contra PyTorch).
+motor en C de Uriel, con un usuario de ejemplo y las salidas de referencia calculadas en numpy a partir de los propios
+archivos exportados (así Uriel valida contra lo que ve el C, no contra PyTorch).
 
 Uso: python -m src.exportar_c --muestra dev --checkpoint modelos/dev_tau0.05_s42/mejor.pt --salida c/datos_modelo [--usuario 17]
 """
