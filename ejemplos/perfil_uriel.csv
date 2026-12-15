@@ -1,0 +1,133 @@
+movieId,titulo,anio,rating
+217465,Tenet,2020,3.0
+214776,Extraction,2020,2.5
+219726,The Old Guard,2020,2.5
+194951,Bird Box,2018,4.0
+192389,Venom,2018,4.0
+111360,Lucy,2014,3.5
+103249,World War Z,2013,4.0
+163134,Your Name.,2016,3.5
+213353,My Hero Academia: Heroes Rising,2019,3.0
+175303,It,2017,3.5
+2628,Star Wars: Episode I - The Phantom Menace,1999,4.0
+5378,Star Wars: Episode II - Attack of the Clones,2002,4.0
+179819,Star Wars: The Last Jedi,2017,3.5
+208205,Star Wars: The Rise of Skywalker,2019,2.0
+188067,Toc Toc,2017,3.5
+164175,A Monster Calls,2016,4.0
+157318,Perfect Strangers,2016,3.5
+62644,"Wave, The (Welle, Die)",2008,4.0
+58803,21,2008,4.0
+204698,Joker,2019,4.0
+1682,"Truman Show, The",1998,5.0
+1704,Good Will Hunting,1997,5.0
+2959,Fight Club,1999,4.5
+5618,Spirited Away (Sen to Chihiro no kamikakushi),2001,5.0
+2571,"Matrix, The",1999,4.0
+6365,"Matrix Reloaded, The",2003,3.5
+287699,Oppenheimer,2023,5.0
+263407,Don't Look Up,2021,3.5
+4963,Ocean's Eleven,2001,3.5
+162606,The Accountant,2016,2.5
+115210,Fury,2014,4.0
+3535,American Psycho,2000,3.0
+82167,Love and Other Drugs,2010,3.5
+541,Blade Runner,1982,3.0
+254726,Dune,2021,4.5
+88163,"Crazy, Stupid, Love.",2011,4.0
+3578,Gladiator,2000,4.5
+33679,Mr. & Mrs. Smith,2005,3.0
+1203,12 Angry Men,1957,4.5
+148626,"Big Short, The",2015,4.0
+286897,Spider-Man: Across the Spider-Verse,2023,4.0
+1274,Akira,1988,4.0
+225984,Another Round,2020,4.0
+135887,Minions,2015,3.0
+79132,Inception,2010,3.5
+88129,Drive,2011,5.0
+33794,Batman Begins,2005,4.0
+58559,"Dark Knight, The",2008,4.5
+63072,"Road, The",2009,3.5
+2579,Following,1998,3.0
+206246,The Platform,2019,3.5
+210271,6 Underground,2019,2.5
+5971,My Neighbor Totoro (Tonari no Totoro),1988,4.0
+288513,Barbie,2023,3.5
+91529,"Dark Knight Rises, The",2012,4.5
+208293,The Seven Deadly Sins: Prisoners of the Sky,2018,2.5
+59615,Indiana Jones and the Kingdom of the Crystal Skull,2008,2.0
+288765,Bird Box Barcelona,2023,1.5
+4041,"Officer and a Gentleman, An",1982,2.0
+192803,Bohemian Rhapsody,2018,4.5
+5810,8 Mile,2002,4.5
+166528,Rogue One: A Star Wars Story,2016,4.5
+195159,Spider-Man: Into the Spider-Verse,2018,4.0
+171763,Baby Driver,2017,3.5
+30707,Million Dollar Baby,2004,5.0
+122922,Doctor Strange,2016,3.5
+201773,Spider-Man: Far from Home,2019,3.0
+204542,It: Chapter Two,2019,2.0
+242774,Black Widow,2021,2.5
+248912,Army of the Dead,2021,2.0
+8984,Ocean's Twelve,2004,2.5
+4226,Memento,2000,4.0
+53322,Ocean's Thirteen,2007,3.5
+140110,The Intern,2015,4.0
+51540,Zodiac,2007,4.0
+4144,In the Mood For Love (Fa yeung nin wa),2000,4.5
+104879,Prisoners,2013,4.0
+158238,The Nice Guys,2016,4.0
+196889,Glass,2019,3.0
+47423,Half Nelson,2006,2.5
+6711,Lost in Translation,2003,5.0
+45720,"Devil Wears Prada, The",2006,3.5
+6874,Kill Bill: Vol. 1,2003,4.5
+7438,Kill Bill: Vol. 2,2004,4.0
+176371,Blade Runner 2049,2017,4.0
+70,From Dusk Till Dawn,1996,3.5
+254452,Blood Red Sky,2021,1.0
+262721,Army of Thieves,2021,2.0
+3994,Unbreakable,2000,3.5
+166534,Split,2017,3.5
+68237,Moon,2009,5.0
+2671,Notting Hill,1999,5.0
+122906,Black Panther,2017,4.0
+122916,Thor: Ragnarok,2017,3.5
+183077,Cold Skin,2017,3.0
+177285,Sword Art Online The Movie: Ordinal Scale,2017,2.5
+2542,"Lock, Stock & Two Smoking Barrels",1998,4.0
+80463,"Social Network, The",2010,3.5
+33493,Star Wars: Episode III - Revenge of the Sith,2005,5.0
+263007,Spider-Man: No Way Home,2021,4.0
+272525,Doctor Strange in the Multiverse of Madness,2022,3.5
+115617,Big Hero 6,2014,4.0
+64034,"Boy in the Striped Pajamas, The (Boy in the Striped Pyjamas, The)",2008,4.5
+273891,Bullet Train,2022,4.0
+597,Pretty Woman,1990,4.0
+628,Primal Fear,1996,4.5
+593,"Silence of the Lambs, The",1991,4.0
+58025,Jumper,2008,3.0
+4148,Hannibal,2001,3.5
+164179,Arrival,2016,4.5
+52328,Sunshine,2007,4.0
+268642,The Batman,2022,5.0
+112852,Guardians of the Galaxy,2014,3.5
+89745,"Avengers, The",2012,3.0
+59315,Iron Man,2008,3.5
+122920,Captain America: Civil War,2016,3.0
+187593,Deadpool 2,2018,3.0
+88140,Captain America: The First Avenger,2011,3.0
+136864,Batman v Superman: Dawn of Justice,2016,2.0
+122892,Avengers: Age of Ultron,2015,3.5
+30793,Charlie and the Chocolate Factory,2005,3.0
+122900,Ant-Man,2015,2.5
+103075,"Purge, The",2013,3.0
+197343,Escape Room,2019,2.0
+196997,Black Mirror: Bandersnatch,2018,3.5
+152081,Zootopia,2016,3.0
+148172,The 5th Wave,2016,3.0
+170813,Baywatch,2017,1.5
+122896,Pirates of the Caribbean: Dead Men Tell No Tales,2017,2.0
+185029,A Quiet Place,2018,3.0
+245258,Major Grom: Plague Doctor,2021,0.5
+170555,The Bar,2017,3.0

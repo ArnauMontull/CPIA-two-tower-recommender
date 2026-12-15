@@ -1,0 +1,17 @@
+# contrato de exportación v1
+version = 1
+N = 23335
+d = 128
+d0 = 259
+h1 = 256
+relu_final = 0
+orden_entrada = media_A,media_B,vacia_A,vacia_B,log1p_n
+n_para_log = A+B
+umbral_vacia = 0.0001
+normalizado_V = 1
+lambda_mmr = 0.7
+usuario_ejemplo = 0
+n_A = 80
+n_B = 33
+n_excl = 113
+dif_max_torch_numpy = 2.384185791015625e-07

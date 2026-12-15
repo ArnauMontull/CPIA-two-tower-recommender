@@ -1,0 +1,149 @@
+movieId,titulo,anio,rating
+356,Forrest Gump,1994,5.0
+74458,Shutter Island,2010,5.0
+219994,The Father,2020,4.5
+158966,Captain Fantastic,2016,5.0
+55247,Into the Wild,2007,5.0
+106782,"Wolf of Wall Street, The",2013,5.0
+5902,Adaptation,2002,4.5
+201340,The Lighthouse,2019,4.0
+6016,City of God (Cidade de Deus),2002,4.5
+48780,"Prestige, The",2006,4.0
+71464,"Serious Man, A",2009,2.5
+296,Pulp Fiction,1994,5.0
+3176,"Talented Mr. Ripley, The",1999,4.5
+202749,Portrait of a Lady on Fire,2019,4.0
+3424,Do the Right Thing,1989,3.0
+6711,Lost in Translation,2003,5.0
+55908,"Man from Earth, The",2007,3.0
+4848,Mulholland Drive,2001,4.0
+66068,Indictment: The McMartin Trial,1995,3.5
+3949,Requiem for a Dream,2000,4.0
+61323,Burn After Reading,2008,4.0
+3556,"Virgin Suicides, The",1999,4.5
+188207,Cold War,2018,4.0
+276087,Vengeance,2022,2.0
+1090,Platoon,1986,2.5
+1954,Rocky,1976,4.0
+2409,Rocky II,1979,4.0
+203322,The Peanut Butter Falcon,2019,4.0
+190507,Woman at War,2018,3.0
+2410,Rocky III,1982,3.0
+45880,Marie Antoinette,2006,4.0
+2182,"Wrong Man, The",1956,3.0
+81591,Black Swan,2010,4.0
+111,Taxi Driver,1976,3.5
+2997,Being John Malkovich,1999,5.0
+1230,Annie Hall,1977,4.0
+103984,"Great Beauty, The (Grande Bellezza, La)",2013,4.0
+7361,Eternal Sunshine of the Spotless Mind,2004,4.5
+260201,Boiling Point,2021,3.0
+273891,Bullet Train,2022,2.5
+96821,"Perks of Being a Wallflower, The",2012,3.5
+1086,Dial M for Murder,1954,3.5
+197883,The Farewell,2019,3.0
+205156,Jojo Rabbit,2019,3.5
+177497,Hostiles,2017,3.0
+1228,Raging Bull,1980,4.0
+54997,3:10 to Yuma,2007,4.0
+3252,Scent of a Woman,1992,5.0
+203375,Ford v. Ferrari,2019,3.5
+56587,"Bucket List, The",2007,3.0
+1968,"Breakfast Club, The",1985,2.5
+203904,Blinded by the Light,2019,5.0
+89118,"Skin I Live In, The (La piel que habito)",2011,4.0
+1172,Cinema Paradiso (Nuovo cinema Paradiso),1989,4.0
+77800,Four Lions,2010,2.5
+193589,Boy Erased,2018,3.5
+170151,The Party,2017,4.5
+3735,Serpico,1973,4.0
+51540,Zodiac,2007,4.0
+1246,Dead Poets Society,1989,4.5
+112556,Gone Girl,2014,4.0
+275503,Aftersun,2022,3.5
+5992,"Hours, The",2002,4.0
+5673,Punch-Drunk Love,2002,4.0
+252180,Pig,2021,3.0
+240296,On the Count of Three,2021,3.0
+428,"Bronx Tale, A",1993,4.5
+2208,"Lady Vanishes, The",1938,3.5
+1747,Wag the Dog,1997,4.0
+2176,Rope,1948,3.0
+108729,Enemy,2013,3.5
+111384,Blue Ruin,2013,3.0
+113741,Coherence,2013,3.0
+5388,Insomnia,2002,3.5
+909,"Apartment, The",1960,4.5
+6162,Gerry,2002,1.0
+170947,Megan Leavey,2017,2.0
+4144,In the Mood For Love (Fa yeung nin wa),2000,4.5
+1757,Fallen Angels (Duo luo tian shi),1995,3.5
+31364,Memories of Murder (Salinui chueok),2003,3.5
+96811,End of Watch,2012,3.5
+1701,Deconstructing Harry,1997,4.5
+156387,Sing Street,2016,4.0
+142456,The Brand New Testament,2015,3.0
+2467,"Name of the Rose, The (Name der Rose, Der)",1986,3.0
+105,"Bridges of Madison County, The",1995,3.5
+1950,In the Heat of the Night,1967,4.0
+3730,"Conversation, The",1974,3.0
+7647,Noises Off...,1992,4.0
+37733,"History of Violence, A",2005,3.0
+110882,Locke,2013,3.0
+3045,Peter's Friends,1992,3.5
+4027,"O Brother, Where Art Thou?",2000,4.0
+86781,Incendies,2010,4.0
+97860,Killing Them Softly,2012,3.0
+1259,Stand by Me,1986,3.5
+4393,Another Woman,1988,3.5
+175569,Wind River,2017,3.5
+202439,Parasite,2019,4.0
+5954,25th Hour,2002,4.5
+7587,"Samouraï, Le (Godson, The)",1967,3.0
+4645,Cure,1997,2.5
+79860,"Experiment, The",2010,2.5
+287633,Asteroid City,2023,4.0
+283577,Past Lives,2023,4.5
+48774,Children of Men,2006,4.0
+8873,"Motorcycle Diaries, The (Diarios de motocicleta)",2004,4.0
+7093,"Front Page, The",1974,3.5
+1220,"Blues Brothers, The",1980,3.0
+188505,The 12th Man,2017,3.5
+1961,Rain Man,1988,4.5
+3543,Diner,1982,4.0
+204836,The Art of Racing in the Rain,2019,3.0
+4082,Barfly,1987,4.0
+26691,I Hired a Contract Killer,1990,3.0
+2183,"Man Who Knew Too Much, The",1956,3.0
+208108,Dark Waters,2019,3.5
+2076,Blue Velvet,1986,4.0
+44555,"Lives of Others, The (Das leben der Anderen)",2006,3.5
+102800,Frances Ha,2012,3.5
+4901,Spy Game,2001,2.5
+2966,"Straight Story, The",1999,3.5
+72605,Brothers,2009,3.5
+529,Searching for Bobby Fischer,1993,3.0
+2483,"Day of the Beast, The (Día de la Bestia, El)",1995,3.0
+185031,Alpha,2018,2.5
+279146,I Used to Be Famous,2022,2.5
+5014,I Am Sam,2001,3.5
+6436,This Boy's Life,1993,4.0
+1466,Donnie Brasco,1997,4.0
+279812,The Menu,2022,3.5
+6818,Come and See (Idi i smotri),1985,3.5
+1884,Fear and Loathing in Las Vegas,1998,3.5
+161582,Hell or High Water,2016,4.0
+277034,The Beasts,2022,4.0
+254726,Dune,2021,2.5
+1203,12 Angry Men,1957,4.5
+123,Chungking Express (Chung Hing sam lam),1994,4.5
+200330,Troop Zero,2019,3.0
+264135,The Hand of God,2021,4.5
+5991,Chicago,2002,3.0
+3420,...And Justice for All,1979,4.0
+8874,Shaun of the Dead,2004,3.5
+7090,Hero (Ying xiong),2002,3.5
+202429,Once Upon a Time in Hollywood,2019,4.0
+7419,After Hours,1985,3.5
+109448,Rapture (Arrebato),1980,2.5
+179119,The Death of Stalin,2017,4.5
